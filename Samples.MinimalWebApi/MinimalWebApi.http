@@ -1,0 +1,8 @@
+@MinimalWebApi_HostAddress = http://localhost:5206
+
+GET {{MinimalWebApi_HostAddress}}/test
+
+###
+
+GET {{MinimalWebApi_HostAddress}}/test
+Accept: application/json; charset=utf-8
