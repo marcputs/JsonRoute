@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace JsonRoute;
 
@@ -10,7 +11,8 @@ public static class Extensions
     {
         public IServiceCollection AddJsonHeaderMatching()
         {
-            return services.AddSingleton<MatcherPolicy, JsonMatcherPolicy>();
+            services.TryAddEnumerable(ServiceDescriptor.Singleton<MatcherPolicy, JsonMatcherPolicy>());
+            return services;
         }
     }
     
